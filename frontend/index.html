@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortener</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🔗 URL Shortener</h1>
+
+    <div class="card">
+
+        <input
+            id="urlInput"
+            type="text"
+            placeholder="Enter your long URL..."
+        >
+
+        <button id="shortenBtn">
+            Shorten URL
+        </button>
+
+    </div>
+
+    <div id="result" class="result hidden">
+
+        <p>Short URL</p>
+
+        <a
+            id="shortUrl"
+            href="#"
+            target="_blank">
+        </a>
+
+    </div>
+
+</div>
+
+<script src="app.js"></script>
+
+</body>
+</html>
