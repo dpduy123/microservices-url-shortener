@@ -1,28 +1,40 @@
 const button = document.getElementById("shortenBtn");
 
-button.addEventListener("click", () => {
-
+button.addEventListener("click", async () => {
     const input = document.getElementById("urlInput");
-
     const url = input.value.trim();
 
     if (url === "") {
-
         alert("Please enter a URL");
-
         return;
     }
 
-    const fakeShortUrl = "http://localhost:8080/abc123";
+    try {
+        const response = await fetch("http://localhost:8080/api/urls/shorten", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify({ originalUrl: url })
+        });
 
-    const result = document.getElementById("result");
+        if (!response.ok) {
+            const body = await response.text();
+            throw new Error(`Server returned ${response.status}: ${body}`);
+        }
 
-    const shortUrl = document.getElementById("shortUrl");
+        const data = await response.json();
+        const shortUrl = data.shortUrl;
 
-    shortUrl.textContent = fakeShortUrl;
+        const result = document.getElementById("result");
+        const shortUrlLink = document.getElementById("shortUrl");
 
-    shortUrl.href = fakeShortUrl;
+        shortUrlLink.textContent = shortUrl;
+        shortUrlLink.href = shortUrl;
 
-    result.classList.remove("hidden");
-
+        result.classList.remove("hidden");
+    } catch (error) {
+        console.error("Failed to shorten URL:", error);
+        alert("Unable to shorten URL. Check the backend is running and the URL is valid.");
+    }
 });
